@@ -45,7 +45,8 @@ std::string init_cpu_threads_env(const std::string& cpu_ids) {
   }
 
   // Memory node binding
-  if (numa_available() != -1) {
+  bool enable_numa_binding = false;
+  if (enable_numa_binding && (numa_available() != -1)) {
     std::set<int> node_ids;
     for (const auto& cpu_id : omp_cpu_ids) {
       int node_id = numa_node_of_cpu(cpu_id);
